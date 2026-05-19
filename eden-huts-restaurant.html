@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eden Huts — Authentic Flavours, Bengaluru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --gold-dark: #8B6914;
+    --cream: #FAF6EE;
+    --charcoal: #1A1814;
+    --warm-gray: #4A4540;
+    --hut-brown: #2E2318;
+    --accent-green: #3B5E3A;
+    --white: #FFFFFF;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(26,24,20,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; font-weight: 300; letter-spacing: 0.12em;
+    color: var(--gold); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(255,255,255,0.7); text-decoration: none;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--hut-brown);
+    padding: 0.6rem 1.5rem; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: 0.75rem;
+    letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500;
+    text-decoration: none; transition: background 0.3s;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(165deg, #1A1814 0%, #2E2318 50%, #1A2418 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; position: relative; overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(45deg, #C9A84C 0, #C9A84C 1px, transparent 0, transparent 50%);
+    background-size: 24px 24px;
+  }
+  .hero-ornament {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+    pointer-events: none;
+  }
+  .hero-ornament::before {
+    content: ''; position: absolute; inset: 40px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.06);
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 800px; }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem; display: block;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem); font-weight: 300;
+    line-height: 1.05; color: var(--white); margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 1.3rem; color: rgba(255,255,255,0.5); margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-meta {
+    display: flex; align-items: center; justify-content: center; gap: 2rem;
+    margin-bottom: 3rem; animation: fadeUp 0.8s 0.45s ease both;
+  }
+  .hero-rating {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.85rem; color: rgba(255,255,255,0.8);
+  }
+  .stars { color: var(--gold); letter-spacing: 2px; }
+  .hero-sep { width: 1px; height: 24px; background: var(--border); }
+  .hero-tag { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; }
+  .hero-actions { display: flex; gap: 1.25rem; justify-content: center; animation: fadeUp 0.8s 0.6s ease both; }
+  .btn-primary {
+    background: var(--gold); color: var(--hut-brown);
+    padding: 1rem 2.5rem; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
+    text-decoration: none; transition: all 0.3s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    padding: 1rem 2.5rem; border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer; font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    letter-spacing: 0.2em; text-transform: uppercase; font-weight: 400;
+    text-decoration: none; transition: all 0.3s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.3); font-size: 0.65rem; letter-spacing: 0.2em;
+    text-transform: uppercase; animation: fadeUp 1s 1s ease both;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.6), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem; display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300;
+    line-height: 1.15;
+  }
+  .section-title em { font-style: italic; color: var(--gold-dark); }
+  .divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--border); }
+  .divider-diamond { width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
+
+  /* ABOUT */
+  .about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center; max-width: 1100px; margin: 0 auto;
+  }
+  .about-text p {
+    font-size: 1.05rem; line-height: 1.85; color: var(--warm-gray);
+    margin-bottom: 1.25rem;
+  }
+  .about-features {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem;
+  }
+  .feature-item {
+    padding: 1.25rem; border-left: 2px solid var(--gold);
+    background: var(--cream);
+  }
+  .feature-title { font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.35rem; }
+  .feature-desc { font-size: 0.85rem; color: var(--warm-gray); }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-frame {
+    background: linear-gradient(135deg, var(--hut-brown), var(--accent-green));
+    padding: 3px; position: relative;
+  }
+  .about-img-inner {
+    background: #2a3520;
+    height: 420px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; color: rgba(201,168,76,0.2);
+    letter-spacing: 0.2em; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .about-img-inner::after {
+    content: '🌿';
+    position: absolute; font-size: 10rem; opacity: 0.06;
+    bottom: -20px; right: -20px;
+  }
+  .about-badge {
+    position: absolute; bottom: -1.5rem; right: -1.5rem;
+    background: var(--gold); color: var(--hut-brown);
+    padding: 1.25rem; text-align: center;
+  }
+  .about-badge-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 2rem;
+    font-weight: 600; display: block; line-height: 1;
+  }
+  .about-badge-txt { font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* MENU */
+  .menu { background: var(--cream); }
+  .menu-header { text-align: center; max-width: 600px; margin: 0 auto 4rem; }
+  .menu-tabs {
+    display: flex; justify-content: center; gap: 0; margin-bottom: 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .menu-tab {
+    padding: 0.75rem 2rem; background: none; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--warm-gray);
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: all 0.3s;
+  }
+  .menu-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+    max-width: 1100px; margin: 0 auto;
+    background: var(--border);
+  }
+  .menu-item {
+    background: var(--white); padding: 2rem;
+    transition: all 0.3s;
+    display: none;
+  }
+  .menu-item.visible { display: block; }
+  .menu-item:hover { background: var(--hut-brown); color: var(--white); }
+  .menu-item:hover .menu-item-price { color: var(--gold); }
+  .menu-item:hover .menu-item-desc { color: rgba(255,255,255,0.6); }
+  .menu-item-badge {
+    display: inline-block; font-size: 0.6rem; letter-spacing: 0.15em;
+    text-transform: uppercase; padding: 0.25rem 0.6rem;
+    background: var(--gold-light); color: var(--gold-dark);
+    margin-bottom: 1rem;
+  }
+  .menu-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem; font-weight: 400; margin-bottom: 0.5rem;
+  }
+  .menu-item-desc {
+    font-size: 0.82rem; color: var(--warm-gray); line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+  .menu-item-price {
+    font-size: 1rem; font-weight: 500; color: var(--gold-dark);
+  }
+
+  /* REVIEWS */
+  .reviews { background: var(--hut-brown); }
+  .reviews .section-title { color: var(--white); }
+  .reviews .section-label { color: var(--gold); }
+  .reviews-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+  .reviews-score {
+    text-align: right;
+  }
+  .reviews-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 300; color: var(--gold); line-height: 1;
+  }
+  .reviews-label { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(201,168,76,0.15); }
+  .review-card {
+    background: rgba(255,255,255,0.04); padding: 2rem;
+    transition: background 0.3s;
+  }
+  .review-card:hover { background: rgba(255,255,255,0.08); }
+  .review-stars { color: var(--gold); font-size: 0.85rem; letter-spacing: 3px; margin-bottom: 1rem; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 1.15rem; line-height: 1.65; color: rgba(255,255,255,0.85);
+    margin-bottom: 1.5rem;
+  }
+  .review-author { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light); }
+  .review-date { font-size: 0.72rem; color: rgba(255,255,255,0.35); margin-top: 0.25rem; }
+
+  /* WRITE REVIEW */
+  .write-review {
+    background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+    padding: 2.5rem; margin-top: 3rem;
+  }
+  .write-review h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .write-review p { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-bottom: 2rem; }
+  .review-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+  .form-group input, .form-group textarea, .form-group select {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white); padding: 0.75rem 1rem; font-family: 'Jost', sans-serif;
+    font-size: 0.9rem; outline: none; transition: border-color 0.3s;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-full { grid-column: 1 / -1; }
+  .star-select { display: flex; gap: 0.5rem; margin: 0.25rem 0; }
+  .star-btn {
+    background: none; border: none; cursor: pointer;
+    font-size: 1.5rem; color: rgba(255,255,255,0.2);
+    transition: color 0.2s; padding: 0;
+  }
+  .star-btn.active, .star-btn:hover { color: var(--gold); }
+  .submit-review {
+    background: var(--gold); color: var(--hut-brown);
+    padding: 0.85rem 2.5rem; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
+    margin-top: 1rem; transition: background 0.3s;
+  }
+  .submit-review:hover { background: var(--gold-light); }
+  .review-success {
+    display: none; background: rgba(59,94,58,0.3); border: 1px solid rgba(59,94,58,0.5);
+    padding: 1rem 1.5rem; color: #8fc98e; font-size: 0.9rem; margin-top: 1rem;
+  }
+
+  /* RESERVATION */
+  .reservation { background: var(--cream); }
+  .reservation-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    max-width: 1100px; margin: 0 auto; align-items: start;
+  }
+  .reservation-info p { font-size: 1.05rem; line-height: 1.85; color: var(--warm-gray); margin-bottom: 2rem; }
+  .res-details { display: flex; flex-direction: column; gap: 1.25rem; }
+  .res-detail { display: flex; gap: 1rem; align-items: flex-start; }
+  .res-icon { font-size: 1.25rem; margin-top: 0.1rem; }
+  .res-detail-title { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; margin-bottom: 0.2rem; }
+  .res-detail-val { font-size: 0.88rem; color: var(--warm-gray); }
+  .res-form { background: var(--hut-brown); padding: 3rem; }
+  .res-form h3 {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.8rem;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .res-form .subtitle { font-size: 0.82rem; color: rgba(255,255,255,0.4); margin-bottom: 2rem; }
+  .res-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .res-form .form-group label { color: rgba(255,255,255,0.5); }
+  .res-form .form-group input, .res-form .form-group select {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white); padding: 0.75rem 1rem; font-family: 'Jost', sans-serif;
+    font-size: 0.9rem; outline: none; width: 100%; transition: border-color 0.3s;
+  }
+  .res-form .form-group select option { background: var(--hut-brown); }
+  .res-form .form-group input:focus, .res-form .form-group select:focus { border-color: var(--gold); }
+  .res-submit {
+    width: 100%; background: var(--gold); color: var(--hut-brown);
+    padding: 1rem; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif; font-size: 0.78rem;
+    letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
+    margin-top: 1.5rem; transition: background 0.3s;
+  }
+  .res-submit:hover { background: var(--gold-light); }
+  .res-success {
+    display: none;
+    background: rgba(59,94,58,0.3); border: 1px solid rgba(59,94,58,0.5);
+    padding: 1.25rem; color: #8fc98e; font-size: 0.9rem; margin-top: 1rem;
+    text-align: center;
+  }
+
+  /* MAP */
+  .map-section { background: var(--white); padding: 0; }
+  .map-header { padding: 4rem 4rem 2rem; text-align: center; }
+  .map-wrapper { position: relative; }
+  .map-embed {
+    width: 100%; height: 460px; border: none; display: block;
+    filter: sepia(0.15) contrast(0.95);
+  }
+  .map-overlay-card {
+    position: absolute; bottom: 2rem; left: 4rem;
+    background: var(--hut-brown); padding: 1.75rem 2rem;
+    color: var(--white); max-width: 300px;
+    border-left: 3px solid var(--gold);
+  }
+  .map-overlay-card h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; margin-bottom: 0.75rem; color: var(--gold);
+  }
+  .map-overlay-card p { font-size: 0.82rem; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 0.5rem; }
+  .map-overlay-card a {
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); text-decoration: none; display: inline-block; margin-top: 0.75rem;
+  }
+
+  /* ORDER ONLINE */
+  .order-section { background: var(--cream); }
+  .order-header { text-align: center; max-width: 600px; margin: 0 auto 3rem; }
+  .order-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; max-width: 600px; margin: 0 auto; background: var(--border); }
+  .order-card {
+    background: var(--white); padding: 3rem 2.5rem; text-align: center;
+    text-decoration: none; color: var(--charcoal);
+    transition: all 0.3s; display: block;
+  }
+  .order-card:hover { background: var(--hut-brown); color: var(--white); }
+  .order-logo {
+    font-family: 'Cormorant Garamond', serif; font-size: 2.5rem;
+    font-weight: 600; margin-bottom: 0.75rem; display: block;
+    transition: color 0.3s;
+  }
+  .order-card:nth-child(1) .order-logo { color: #E23744; }
+  .order-card:nth-child(2) .order-logo { color: #E87722; }
+  .order-card:hover .order-logo { color: var(--gold); }
+  .order-card p { font-size: 0.8rem; color: var(--warm-gray); letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.3s; }
+  .order-card:hover p { color: rgba(255,255,255,0.6); }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal); padding: 4rem;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-brand .nav-logo { display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; }
+  .footer-col h5 {
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.25rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .footer-col ul a { font-size: 0.85rem; color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
+  .footer-col ul a:hover { color: var(--white); }
+  .footer-bottom {
+    background: var(--charcoal); border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 1.5rem 4rem; display: flex; justify-content: space-between;
+    font-size: 0.75rem; color: rgba(255,255,255,0.3);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .reservation-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .reviews-header { flex-direction: column; gap: 1rem; }
+    .review-form-grid, .res-form-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; }
+    .map-overlay-card { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Eden Huts</a>
+  <ul class="nav-links">
+    <li><a href="#about">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#location">Location</a></li>
+    <li><a href="#order">Order Online</a></li>
+  </ul>
+  <a href="#reserve" class="nav-cta">Reserve a Table</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-pattern"></div>
+  <div class="hero-ornament"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Est. in Bengaluru · Thirumenahalli</span>
+    <h1 class="hero-title">Where Every<br><em>Dish Tells</em><br>a Story</h1>
+    <p class="hero-subtitle">Authentic flavours, generous portions, unforgettable evenings</p>
+    <div class="hero-meta">
+      <div class="hero-rating">
+        <span class="stars">★★★★★</span>
+        <span>4.2 &nbsp;·&nbsp; 909 Reviews</span>
+      </div>
+      <div class="hero-sep"></div>
+      <span class="hero-tag">Family Friendly</span>
+      <div class="hero-sep"></div>
+      <span class="hero-tag">₹200–400 per person</span>
+      <div class="hero-sep"></div>
+      <span class="hero-tag">Open till 1 AM</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#reserve" class="btn-primary">Reserve a Table</a>
+      <a href="#menu" class="btn-outline">Explore Menu</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <span class="section-label">Our Story</span>
+      <h2 class="section-title">More than a meal —<br><em>a sanctuary</em></h2>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <p>Nestled beside the highway near Thirumenahalli, Eden Huts is a world apart — where the aroma of slow-cooked biryanis, the crackle of tandoor, and the warmth of genuine hospitality welcome every guest like family.</p>
+      <p>We serve a rich tapestry of North Indian, Mughlai, Chinese, and Seafood dishes, all crafted without shortcuts. No soda in the food, generous portions on every plate, and a kitchen that takes pride in every flame.</p>
+      <p>Whether you arrive for a quiet dinner in one of our hut cabins, gather on the rooftop under the stars, or dine in our air-conditioned restaurant — Eden Huts promises an experience worth returning to.</p>
+      <div class="about-features">
+        <div class="feature-item">
+          <div class="feature-title">Hut Cabins</div>
+          <div class="feature-desc">Private cabin dining for an intimate experience</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">Rooftop Seating</div>
+          <div class="feature-desc">Open-air evenings under the Bengaluru sky</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">Ample Parking</div>
+          <div class="feature-desc">Stress-free arrival with spacious parking</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-title">Family Friendly</div>
+          <div class="feature-desc">All ages, no alcohol — pure good food</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="about-img-frame">
+        <div class="about-img-inner">
+          🏕️
+        </div>
+      </div>
+      <div class="about-badge">
+        <span class="about-badge-num">4.2</span>
+        <span class="about-badge-txt">Google Rating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-header reveal">
+    <span class="section-label">Culinary Journey</span>
+    <h2 class="section-title">Crafted with<br><em>Passion & Flame</em></h2>
+    <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    <p style="color: var(--warm-gray); font-size: 0.95rem; line-height: 1.7;">From the tandoor to your table — every dish is a testament to authentic cooking.</p>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="filterMenu('all')">All</button>
+    <button class="menu-tab" onclick="filterMenu('starters')">Starters</button>
+    <button class="menu-tab" onclick="filterMenu('mains')">Mains</button>
+    <button class="menu-tab" onclick="filterMenu('biryani')">Biryani & Rice</button>
+    <button class="menu-tab" onclick="filterMenu('desserts')">Desserts</button>
+    <button class="menu-tab" onclick="filterMenu('drinks')">Drinks</button>
+  </div>
+  <div class="menu-grid" id="menuGrid">
+    <div class="menu-item visible" data-cat="starters">
+      <span class="menu-item-badge">⭐ Must Try</span>
+      <div class="menu-item-name">Basa Fish Kebab</div>
+      <p class="menu-item-desc">Tender basa fillet marinated in aromatic spices, grilled over charcoal to smoky perfection.</p>
+      <span class="menu-item-price">₹280</span>
+    </div>
+    <div class="menu-item visible" data-cat="starters">
+      <span class="menu-item-badge">Popular</span>
+      <div class="menu-item-name">Charcoal Chicken</div>
+      <p class="menu-item-desc">Chicken slow-cooked over charcoal embers — rich, smoky and deeply flavourful.</p>
+      <span class="menu-item-price">₹260</span>
+    </div>
+    <div class="menu-item visible" data-cat="starters">
+      <span class="menu-item-badge">Popular</span>
+      <div class="menu-item-name">Chicken Kebab</div>
+      <p class="menu-item-desc">Minced chicken blended with fresh herbs and spices, skewered and tandoor-grilled.</p>
+      <span class="menu-item-price">₹240</span>
+    </div>
+    <div class="menu-item visible" data-cat="starters">
+      <span class="menu-item-badge">Popular</span>
+      <div class="menu-item-name">Chilli Chicken</div>
+      <p class="menu-item-desc">Indo-Chinese classic — crispy chicken tossed in a fiery, tangy chilli sauce.</p>
+      <span class="menu-item-price">₹220</span>
+    </div>
+    <div class="menu-item visible" data-cat="starters">
+      <span class="menu-item-badge">Crowd Favourite</span>
+      <div class="menu-item-name">Lemon Chicken Dry</div>
+      <p class="menu-item-desc">Zesty and vibrant — chicken pieces tossed with fresh lemon and green herbs.</p>
+      <span class="menu-item-price">₹230</span>
+    </div>
+    <div class="menu-item visible" data-cat="starters">
+      <div class="menu-item-name">Chicken Lollipop</div>
+      <p class="menu-item-desc">Frenched drumettes marinated in a spiced yogurt, fried golden and served with dip.</p>
+      <span class="menu-item-price">₹250</span>
+    </div>
+    <div class="menu-item visible" data-cat="mains">
+      <span class="menu-item-badge">⭐ Signature</span>
+      <div class="menu-item-name">Tandoori Mandi</div>
+      <p class="menu-item-desc">Whole chicken slow-roasted Mandi-style with fragrant rice, a house specialty.</p>
+      <span class="menu-item-price">₹480</span>
+    </div>
+    <div class="menu-item visible" data-cat="mains">
+      <span class="menu-item-badge">Popular</span>
+      <div class="menu-item-name">Butter Chicken</div>
+      <p class="menu-item-desc">Tender chicken in a velvety tomato-cream gravy — silky, indulgent, iconic.</p>
+      <span class="menu-item-price">₹290</span>
+    </div>
+    <div class="menu-item visible" data-cat="mains">
+      <div class="menu-item-name">Dal Fry</div>
+      <p class="menu-item-desc">Slow-cooked lentils tempered with cumin, garlic and fresh coriander. Perfectly aromatic.</p>
+      <span class="menu-item-price">₹160</span>
+    </div>
+    <div class="menu-item visible" data-cat="biryani">
+      <span class="menu-item-badge">⭐ Must Try</span>
+      <div class="menu-item-name">Chicken Dum Biryani</div>
+      <p class="menu-item-desc">Fragrant basmati sealed and slow-cooked with tender chicken — a labour of love.</p>
+      <span class="menu-item-price">₹220</span>
+    </div>
+    <div class="menu-item visible" data-cat="biryani">
+      <span class="menu-item-badge">Popular</span>
+      <div class="menu-item-name">Ghee Rice</div>
+      <p class="menu-item-desc">Golden basmati cooked in pure ghee with whole spices — aromatic and comforting.</p>
+      <span class="menu-item-price">₹120</span>
+    </div>
+    <div class="menu-item visible" data-cat="mains">
+      <div class="menu-item-name">Grilled Chicken Teether</div>
+      <p class="menu-item-desc">Whole tandoori chicken grilled over open flames with a secret spice rub.</p>
+      <span class="menu-item-price">₹380</span>
+    </div>
+    <div class="menu-item visible" data-cat="desserts">
+      <span class="menu-item-badge">⭐ Must Try</span>
+      <div class="menu-item-name">Cream Kunafa</div>
+      <p class="menu-item-desc">Golden shredded pastry filled with rich cream cheese, soaked in rose syrup. Heavenly.</p>
+      <span class="menu-item-price">₹180</span>
+    </div>
+    <div class="menu-item visible" data-cat="drinks">
+      <span class="menu-item-badge">Refreshing</span>
+      <div class="menu-item-name">Mint Lemon Cooler</div>
+      <p class="menu-item-desc">House-made lemonade blended with fresh mint leaves — cool and reviving.</p>
+      <span class="menu-item-price">₹80</span>
+    </div>
+    <div class="menu-item visible" data-cat="drinks">
+      <div class="menu-item-name">Sweet Lassi</div>
+      <p class="menu-item-desc">Thick chilled yogurt drink — the perfect companion to a spiced meal.</p>
+      <span class="menu-item-price">₹90</span>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-header reveal">
+    <div>
+      <span class="section-label">Voices of Guests</span>
+      <h2 class="section-title">What People<br><em>Are Saying</em></h2>
+    </div>
+    <div class="reviews-score">
+      <div class="reviews-num">4.2</div>
+      <div class="stars" style="font-size:1rem; letter-spacing:3px;">★★★★★</div>
+      <div class="reviews-label">909 Google Reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Can't decide which one is the best dish, as each one is top class. To end it, Kunafa is a must try — very delicious."</p>
+      <div class="review-author">Saqlain Naseer</div>
+      <div class="review-date">Local Guide · 4 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Very good food. So authentic and tasty. Affordable. Superb service. Courteous staff. Very helpful supervisor and cooperative owner. Enjoyed the dinner."</p>
+      <div class="review-author">Augustin KR</div>
+      <div class="review-date">Local Guide · 3 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Loved every dish we had here. Starters were amazing especially charcoal chicken, lemon chicken, pepper chicken. Ghee rice and dal fry too very aromatic and yummy."</p>
+      <div class="review-author">Mrs. Khan</div>
+      <div class="review-date">Local Guide · 5 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The food was delicious and the portion sizes were quite generous. The ambience is even better at night — we would love to come again after sunset!"</p>
+      <div class="review-author">Sania Saba</div>
+      <div class="review-date">Local Guide · 5 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Ambiance is great — options of roof, hut and restaurant. The food was delicious, especially the Tandoori Chicken Shawarma — so flavourful."</p>
+      <div class="review-author">Pradeep Juyal</div>
+      <div class="review-date">Local Guide · 3 months ago</div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">"There is plenty of parking inside. Not an overpriced place — amazing for a dinner date. I kept thinking this place would be even more awesome at night."</p>
+      <div class="review-author">Surjit Raju</div>
+      <div class="review-date">Local Guide · 8 months ago</div>
+    </div>
+  </div>
+
+  <!-- WRITE REVIEW -->
+  <div class="write-review reveal" id="writeReview">
+    <h3>Share Your Experience</h3>
+    <p>Your words help fellow food lovers discover Eden Huts</p>
+    <div class="review-form-grid">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="rName" placeholder="e.g. Priya Sharma">
+      </div>
+      <div class="form-group">
+        <label>Your Rating</label>
+        <div class="star-select" id="starSelect">
+          <button class="star-btn" data-val="1" onclick="setRating(1)">★</button>
+          <button class="star-btn" data-val="2" onclick="setRating(2)">★</button>
+          <button class="star-btn" data-val="3" onclick="setRating(3)">★</button>
+          <button class="star-btn" data-val="4" onclick="setRating(4)">★</button>
+          <button class="star-btn" data-val="5" onclick="setRating(5)">★</button>
+        </div>
+      </div>
+      <div class="form-group form-full">
+        <label>Your Review</label>
+        <textarea id="rText" placeholder="Tell us about your experience — what did you love?"></textarea>
+      </div>
+    </div>
+    <button class="submit-review" onclick="submitReview()">Submit Review</button>
+    <div class="review-success" id="reviewSuccess">Thank you! Your review has been submitted. We appreciate you sharing your experience with us.</div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reserve">
+  <div class="reservation-inner">
+    <div class="reservation-info reveal">
+      <span class="section-label">Book Your Table</span>
+      <h2 class="section-title">Reserve Your<br><em>Evening</em></h2>
+      <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+      <p>Whether it's a family gathering, a team dinner, or a special occasion — Eden Huts ensures every visit is memorable. Choose your seating: hut cabins, rooftop, or the restaurant.</p>
+      <div class="res-details">
+        <div class="res-detail">
+          <span class="res-icon">🕐</span>
+          <div>
+            <div class="res-detail-title">Opening Hours</div>
+            <div class="res-detail-val">Daily · 12 Noon – 1:00 AM</div>
+          </div>
+        </div>
+        <div class="res-detail">
+          <span class="res-icon">📍</span>
+          <div>
+            <div class="res-detail-title">Address</div>
+            <div class="res-detail-val">Survey 8/3, Thirumenahalli, Thanisandra Main Road, Yelahanka, Bengaluru – 560064</div>
+          </div>
+        </div>
+        <div class="res-detail">
+          <span class="res-icon">📞</span>
+          <div>
+            <div class="res-detail-title">Phone</div>
+            <div class="res-detail-val"><a href="tel:+919900090246" style="color:var(--gold-dark)">+91 99000 90246</a></div>
+          </div>
+        </div>
+        <div class="res-detail">
+          <span class="res-icon">🚗</span>
+          <div>
+            <div class="res-detail-title">Parking</div>
+            <div class="res-detail-val">Ample free parking available on-site</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="res-form reveal">
+      <h3>Make a Reservation</h3>
+      <p class="subtitle">We'll confirm your booking within the hour</p>
+      <div class="res-form-grid">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="resName" placeholder="Your name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="resPhone" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="resDate">
+        </div>
+        <div class="form-group">
+          <label>Time</label>
+          <select id="resTime">
+            <option value="">Select time</option>
+            <option>12:00 PM</option>
+            <option>1:00 PM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>6:00 PM</option>
+            <option>7:00 PM</option>
+            <option>8:00 PM</option>
+            <option>9:00 PM</option>
+            <option>10:00 PM</option>
+            <option>11:00 PM</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Guests</label>
+          <select id="resGuests">
+            <option>1 guest</option>
+            <option>2 guests</option>
+            <option>3 guests</option>
+            <option>4 guests</option>
+            <option>5–8 guests</option>
+            <option>9+ guests (large group)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Seating Preference</label>
+          <select id="resSeat">
+            <option>Hut Cabin</option>
+            <option>Rooftop</option>
+            <option>Restaurant (Indoor)</option>
+            <option>No preference</option>
+          </select>
+        </div>
+        <div class="form-group" style="grid-column:1/-1">
+          <label>Special Requests</label>
+          <input type="text" id="resNote" placeholder="Birthday, anniversary, dietary needs...">
+        </div>
+      </div>
+      <button class="res-submit" onclick="submitReservation()">Confirm Reservation</button>
+      <div class="res-success" id="resSuccess">
+        🎉 Reservation received! We'll call <span id="resConfirmName">you</span> at <span id="resConfirmPhone">your number</span> to confirm your table. See you soon!
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="map-section" id="location">
+  <div class="map-header reveal">
+    <span class="section-label">Find Us</span>
+    <h2 class="section-title">We're Easy to<br><em>Find & Park</em></h2>
+  </div>
+  <div class="map-wrapper">
+    <iframe
+      class="map-embed"
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.4!2d77.6097!3d13.0567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae19004ee47af7%3A0xf274dfc46e62c9e8!2sEden%20Huts%20Restaurant!5e0!3m2!1sen!2sin!4v1700000000000"
+      allowfullscreen loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+    <div class="map-overlay-card">
+      <h4>Eden Huts Restaurant</h4>
+      <p>📍 Survey 8/3, Thirumenahalli<br>Thanisandra Main Rd, Yelahanka<br>Bengaluru, Karnataka 560064</p>
+      <p>🕐 Open daily · 12 Noon – 1 AM</p>
+      <p>📞 +91 99000 90246</p>
+      <a href="https://maps.google.com/?q=Eden+Huts+Restaurant+Bengaluru" target="_blank">Open in Google Maps →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER ONLINE -->
+<section class="order-section" id="order">
+  <div class="order-header reveal">
+    <span class="section-label">Order Online</span>
+    <h2 class="section-title">Authentic <em>Eden Huts</em><br>Delivered to You</h2>
+    <div class="divider"><div class="divider-line"></div><div class="divider-diamond"></div><div class="divider-line"></div></div>
+    <p style="color: var(--warm-gray); font-size: 0.95rem; margin-top: 1rem;">Can't make it in person? Order your favourites through our delivery partners.</p>
+  </div>
+  <div class="order-cards">
+    <a href="https://www.swiggy.com/search?query=Eden+Huts+Bengaluru" target="_blank" class="order-card">
+      <span class="order-logo">Swiggy</span>
+      <p>Order on Swiggy →</p>
+    </a>
+    <a href="https://www.zomato.com/bangalore/eden-huts-yelahanka-bangalore" target="_blank" class="order-card">
+      <span class="order-logo">Zomato</span>
+      <p>Order on Zomato →</p>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <a href="#" class="nav-logo">Eden Huts</a>
+    <p>A sanctuary of authentic flavours on Thanisandra Main Road, Bengaluru. Family-friendly, heartfully cooked, always welcoming.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Explore</h5>
+    <ul>
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#reserve">Reservations</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h5>Order Online</h5>
+    <ul>
+      <li><a href="https://www.swiggy.com/search?query=Eden+Huts+Bengaluru" target="_blank">Swiggy</a></li>
+      <li><a href="https://www.zomato.com/bangalore/eden-huts-yelahanka-bangalore" target="_blank">Zomato</a></li>
+    </ul>
+  </div>
+  <div class="footer-col">
+    <h5>Contact</h5>
+    <ul>
+      <li><a href="tel:+919900090246">+91 99000 90246</a></li>
+      <li><a href="#location">Get Directions</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Eden Huts Restaurant, Bengaluru</span>
+  <span>Crafted with ♥ for great food lovers</span>
+</div>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) { el.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Menu filter
+  let selectedRating = 0;
+  function filterMenu(cat) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.querySelectorAll('.menu-item').forEach(item => {
+      if (cat === 'all' || item.dataset.cat === cat) {
+        item.classList.add('visible');
+      } else {
+        item.classList.remove('visible');
+      }
+    });
+  }
+
+  // Star rating
+  function setRating(val) {
+    selectedRating = val;
+    document.querySelectorAll('.star-btn').forEach(btn => {
+      btn.classList.toggle('active', parseInt(btn.dataset.val) <= val);
+    });
+  }
+
+  // Submit review
+  function submitReview() {
+    const name = document.getElementById('rName').value.trim();
+    const text = document.getElementById('rText').value.trim();
+    if (!name || !text || !selectedRating) {
+      alert('Please fill in your name, rating, and review before submitting.');
+      return;
+    }
+    document.getElementById('reviewSuccess').style.display = 'block';
+    document.getElementById('rName').value = '';
+    document.getElementById('rText').value = '';
+    selectedRating = 0;
+    document.querySelectorAll('.star-btn').forEach(b => b.classList.remove('active'));
+    setTimeout(() => { document.getElementById('reviewSuccess').style.display = 'none'; }, 5000);
+  }
+
+  // Submit reservation
+  function submitReservation() {
+    const name = document.getElementById('resName').value.trim();
+    const phone = document.getElementById('resPhone').value.trim();
+    const date = document.getElementById('resDate').value;
+    const time = document.getElementById('resTime').value;
+    if (!name || !phone || !date || !time) {
+      alert('Please fill in your name, phone, date, and preferred time.');
+      return;
+    }
+    document.getElementById('resConfirmName').textContent = name;
+    document.getElementById('resConfirmPhone').textContent = phone;
+    document.getElementById('resSuccess').style.display = 'block';
+    document.getElementById('resName').value = '';
+    document.getElementById('resPhone').value = '';
+    document.getElementById('resDate').value = '';
+    document.getElementById('resTime').value = '';
+    document.getElementById('resNote').value = '';
+  }
+
+  // Set min date for reservation
+  const dateInput = document.getElementById('resDate');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', today);
+</script>
+</body>
+</html>
